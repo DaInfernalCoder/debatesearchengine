@@ -12,15 +12,104 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+/* Card content styles - preserve debate card formatting */
+.card-content {
+  line-height: 1.6;
+}
+
+.card-content h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #111827;
+}
+
+.card-content p {
+  margin-bottom: 0.75rem;
+}
+
+.card-content strong,
+.card-content b {
+  font-weight: 700;
+}
+
+.card-content em,
+.card-content i {
+  font-style: italic;
+}
+
+.card-content u {
+  text-decoration: underline;
+}
+
+/* Highlight styles - for Word highlights converted to <mark> */
+.card-content mark {
+  background-color: #fef08a;
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.125rem;
+}
+
+/* Alternative highlight colors that Word might use */
+.card-content mark[data-color="yellow"],
+.card-content .highlight-yellow {
+  background-color: #fef08a;
+}
+
+.card-content mark[data-color="green"],
+.card-content .highlight-green {
+  background-color: #bbf7d0;
+}
+
+.card-content mark[data-color="cyan"],
+.card-content .highlight-cyan {
+  background-color: #a5f3fc;
+}
+
+.card-content mark[data-color="magenta"],
+.card-content .highlight-magenta {
+  background-color: #f5d0fe;
+}
+
+/* List styles */
+.card-content ul,
+.card-content ol {
+  margin-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.card-content ul {
+  list-style-type: disc;
+}
+
+.card-content ol {
+  list-style-type: decimal;
+}
+
+.card-content li {
+  margin-bottom: 0.25rem;
+}
+
+/* Table styles if any */
+.card-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1rem;
+}
+
+.card-content th,
+.card-content td {
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.card-content th {
+  background-color: #f9fafb;
+  font-weight: 600;
 }
