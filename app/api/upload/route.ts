@@ -30,6 +30,42 @@ export async function POST(request: NextRequest): Promise<NextResponse<UploadRes
 
     const supabase = createServerClient();
 
+    const { data: existingDocument, error: existingDocumentError } = await supabase
+      .from('documents')
+      .select('id')
+      .eq('filename', file.name)
+      .maybeSingle();
+
+    if (existingDocumentError) {
+      console.error('Existing document lookup error:', existingDocumentError);
+      return NextResponse.json(
+        { success: false, error: `Failed to check existing documents: ${existingDocumentError.message}` },
+        { status: 500 }
+      );
+    }
+
+    if (existingDocument) {
+      const { count: existingCardCount, error: existingCardCountError } = await supabase
+        .from('cards')
+        .select('*', { count: 'exact', head: true })
+        .eq('document_id', existingDocument.id);
+
+      if (existingCardCountError) {
+        console.error('Existing cards lookup error:', existingCardCountError);
+        return NextResponse.json(
+          { success: false, error: `Failed to load existing cards: ${existingCardCountError.message}` },
+          { status: 500 }
+        );
+      }
+
+      return NextResponse.json({
+        success: true,
+        document_id: existingDocument.id,
+        card_count: existingCardCount ?? 0,
+        message: 'Document already exists',
+      });
+    }
+
     // Read file buffer
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);

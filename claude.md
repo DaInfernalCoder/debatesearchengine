@@ -105,6 +105,14 @@ See `supabase-setup.sql` for the complete schema including:
 - `hybrid_search` function - combines keyword and semantic search
 - RLS policies for security
 
+## Duplicate Prevention
+
+The system prevents duplicate document uploads based on filename:
+- Database constraint: Unique constraint on `documents.filename`
+- API validation: Checks for existing documents before upload
+- Behavior: Returns existing document info if duplicate detected
+- User feedback: Success message indicates when a document already exists
+
 ## Usage
 
 1. **Upload debate cases**: Navigate to `/upload` and drag-and-drop DOCX files

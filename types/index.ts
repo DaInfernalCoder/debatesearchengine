@@ -27,6 +27,7 @@ export interface UploadResponse {
   document_id?: string;
   card_count?: number;
   error?: string;
+  message?: string;
 }
 
 export interface SearchResponse {

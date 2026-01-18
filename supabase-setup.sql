@@ -12,6 +12,10 @@ create table if not exists documents (
   created_at timestamptz default now()
 );
 
+-- Prevent duplicate filenames
+alter table documents
+  add constraint documents_filename_unique unique (filename);
+
 -- 3. Create cards table with vector support
 create table if not exists cards (
   id uuid primary key default gen_random_uuid(),

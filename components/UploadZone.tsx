@@ -41,9 +41,14 @@ export function UploadZone({ onUploadComplete }: UploadZoneProps) {
       const result: UploadResponse = await response.json();
 
       if (result.success) {
+        const cardCount = result.card_count ?? 0;
+        const successMessage = result.message
+          ? `${result.message} ${cardCount} cards available.`
+          : `Successfully uploaded! ${cardCount} cards extracted.`;
+
         setUploadStatus({
           type: 'success',
-          message: `Successfully uploaded! ${result.card_count} cards extracted.`,
+          message: successMessage,
         });
         onUploadComplete?.(result);
       } else {
